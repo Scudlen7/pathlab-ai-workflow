@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T10:20:00.000Z" agent="PathLab-Workflow" version="24.7.17">
+  <diagram id="pathlab-ai-workflow" name="AI-Native SE Workflow">
+    <mxGraphModel dx="1320" dy="760" grid="1" gridSize="4" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="712" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="lane1" value="人类工程师（审核与决策点）" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#fdf3ef;strokeColor=#d4d6dc;fontColor=#bf4520;fontStyle=1;startSize=124;" vertex="1" parent="1">
+          <mxGeometry x="24" y="120" width="1236" height="144" as="geometry"/>
+        </mxCell>
+        <mxCell id="n1" value="GATE 1 · 需求拆解与契约签收&#xa;Schema · Given-When-Then" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe9e2;strokeColor=#bf4520;strokeWidth=1.5;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane1">
+          <mxGeometry x="144" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n4" value="GATE 2 · 原型审定与范围拍板&#xa;Liquid Glass · Scope" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef0f4;strokeColor=#4f5d75;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane1">
+          <mxGeometry x="364" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n7" value="GATE 3 · PR 审阅与合并门禁&#xa;Diff Audit · AI Ratio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe9e2;strokeColor=#bf4520;strokeWidth=1.5;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane1">
+          <mxGeometry x="804" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="AI 编程助手（契约执行层）" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#f7f8fa;strokeColor=#d4d6dc;fontColor=#2d3142;fontStyle=1;startSize=124;" vertex="1" parent="1">
+          <mxGeometry x="24" y="276" width="1236" height="144" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="AI · 契约结构化与边界补全&#xa;prompt_contract.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2d3142;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane2">
+          <mxGeometry x="144" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="AI · 线框原型与设计 Token&#xa;wireframe.svg · DESIGN.md" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2d3142;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane2">
+          <mxGeometry x="364" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n5" value="AI · VS Code 契约编码实现&#xa;src/core · src/components" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2d3142;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane2">
+          <mxGeometry x="584" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n8" value="AI · 生成单测与边界回归&#xa;Vitest · Edge Cases" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2d3142;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane2">
+          <mxGeometry x="1024" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3" value="GitHub &amp; CI（质量与发布闭环）" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=#f2f6fc;strokeColor=#d4d6dc;fontColor=#2e5aa8;fontStyle=1;startSize=124;" vertex="1" parent="1">
+          <mxGeometry x="24" y="432" width="1236" height="144" as="geometry"/>
+        </mxCell>
+        <mxCell id="n6" value="GIT · 特性分支、PR 与看板&#xa;Issues · Projects · PR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf2fa;strokeColor=#2e5aa8;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane3">
+          <mxGeometry x="804" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="n9" value="CI/CD · Actions 绿灯与 Pages 发布&#xa;Lint · Test · Deploy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#edf2fa;strokeColor=#2e5aa8;fontColor=#2d3142;fontStyle=1;" vertex="1" parent="lane3">
+          <mxGeometry x="1024" y="28" width="184" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="SIGN-OFF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#bf4520;" edge="1" source="n1" target="n2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4f5d75;" edge="1" source="n2" target="n3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="REVIEW UI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4f5d75;" edge="1" source="n3" target="n4" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="APPROVE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4f5d75;" edge="1" source="n4" target="n5" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="COMMIT/PR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2e5aa8;" edge="1" source="n5" target="n6" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="GEN TESTS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4f5d75;" edge="1" source="n5" target="n8" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="PR REVIEW" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#bf4520;" edge="1" source="n6" target="n7" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="VITEST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4f5d75;" edge="1" source="n8" target="n9" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2e5aa8;" edge="1" source="n6" target="n9" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="CI GREEN PASS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2e5aa8;" edge="1" source="n9" target="n7" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="AMEND CONTRACT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#4f5d75;" edge="1" source="n9" target="n2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

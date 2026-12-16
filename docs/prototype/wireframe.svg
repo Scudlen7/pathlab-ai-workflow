@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="wireframe-title wireframe-desc">
+  <title id="wireframe-title">PathLab Liquid Glass UI Wireframe Prototype</title>
+  <desc id="wireframe-desc">Stage 2 layout wireframe mapping the top Liquid Type header, translucent control deck, main interactive grid stage with split race option, floating playback dock, and metrics comparison table.</desc>
+  <rect width="1200" height="760" fill="#f4f5f8"/>
+  <!-- Subtle architectural grid backdrop -->
+  <defs>
+    <pattern id="wf-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="rgba(15,23,42,0.12)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="760" fill="url(#wf-grid)"/>
+
+  <!-- 1. Floating Studio Header -->
+  <rect x="32" y="24" width="1136" height="64" rx="18" fill="rgba(255,255,255,0.78)" stroke="rgba(15,23,42,0.16)" stroke-width="1.2"/>
+  <text x="56" y="62" fill="#0f172a" font-size="20" font-weight="700" font-family="system-ui, sans-serif">PathLab</text>
+  <text x="150" y="61" fill="#475569" font-size="12" font-family="ui-monospace, monospace">Liquid Type Kinetic Title</text>
+  <rect x="448" y="38" width="268" height="36" rx="18" fill="rgba(15,23,42,0.06)" stroke="rgba(15,23,42,0.12)"/>
+  <rect x="454" y="42" width="126" height="28" rx="14" fill="#ffffff" stroke="rgba(15,23,42,0.14)"/>
+  <text x="517" y="60" fill="#0f172a" font-size="12" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">单算法实验</text>
+  <text x="646" y="60" fill="#475569" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">双算法竞速</text>
+  <rect x="944" y="38" width="104" height="36" rx="12" fill="rgba(255,255,255,0.85)" stroke="rgba(15,23,42,0.16)"/>
+  <text x="996" y="60" fill="#0f172a" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">分享地图</text>
+  <rect x="1060" y="38" width="88" height="36" rx="12" fill="rgba(255,255,255,0.85)" stroke="rgba(15,23,42,0.16)"/>
+  <text x="1104" y="60" fill="#0f172a" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">深色主题</text>
+
+  <!-- 2. Liquid Glass Control Deck -->
+  <rect x="32" y="104" width="1136" height="68" rx="18" fill="rgba(255,255,255,0.72)" stroke="rgba(15,23,42,0.15)" stroke-width="1.2"/>
+  <text x="56" y="132" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">BRUSH TOOLS</text>
+  <rect x="56" y="140" width="224" height="24" rx="8" fill="rgba(15,23,42,0.06)"/>
+  <text x="168" y="156" fill="#0f172a" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">墙体 · 泥地权重(x5) · 橡皮</text>
+
+  <text x="316" y="132" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">ALGORITHM &amp; HEURISTIC</text>
+  <rect x="316" y="140" width="296" height="24" rx="8" fill="rgba(15,23,42,0.06)"/>
+  <text x="464" y="156" fill="#0f172a" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">BFS / Dijkstra / A* (Octile · Manhattan · Euclidean)</text>
+
+  <text x="648" y="132" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">MOVEMENT</text>
+  <rect x="648" y="140" width="144" height="24" rx="8" fill="rgba(15,23,42,0.06)"/>
+  <text x="720" y="156" fill="#0f172a" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">4-dir / 8-dir (防穿墙角)</text>
+
+  <text x="828" y="132" fill="#64748b" font-size="10" font-family="ui-monospace, monospace">PRESETS</text>
+  <rect x="828" y="140" width="316" height="24" rx="8" fill="rgba(15,23,42,0.06)"/>
+  <text x="986" y="156" fill="#0f172a" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">递归迷宫 · 加权泥地峡谷 · 清空地图</text>
+
+  <!-- 3. Interactive Grid Stage (showing Race Split Preview dashed divider) -->
+  <rect x="32" y="188" width="1136" height="340" rx="22" fill="rgba(255,255,255,0.88)" stroke="rgba(15,23,42,0.16)" stroke-width="1.2"/>
+  <rect x="52" y="212" width="536" height="292" rx="14" fill="#f8fafc" stroke="rgba(15,23,42,0.12)"/>
+  <rect x="612" y="212" width="536" height="292" rx="14" fill="#f8fafc" stroke="rgba(15,23,42,0.12)" stroke-dasharray="6,4"/>
+  <text x="320" y="346" fill="#0f172a" font-size="15" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">交互式寻路画板（主视图 / 竞速左图：Dijkstra）</text>
+  <text x="320" y="370" fill="#64748b" font-size="12" font-family="ui-monospace, monospace" text-anchor="middle">28 x 16 Grid · Pointer Drag Paint &amp; Pin Move</text>
+  <text x="880" y="346" fill="#475569" font-size="15" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">双算法竞速右图（同步镜像：A*）</text>
+  <text x="880" y="370" fill="#64748b" font-size="12" font-family="ui-monospace, monospace" text-anchor="middle">Shared Single Source of Truth · Lockstep Wavefront</text>
+
+  <!-- 4. Floating Playback Dock -->
+  <rect x="196" y="544" width="808" height="60" rx="30" fill="rgba(255,255,255,0.84)" stroke="rgba(15,23,42,0.18)" stroke-width="1.2"/>
+  <text x="600" y="579" fill="#0f172a" font-size="13" font-weight="600" font-family="system-ui, sans-serif" text-anchor="middle">[播放/暂停]   [上一步] [下一步]   [重播] [清空路径]   ————○———— 进度条   [0.5x · 1x · 2x · 4x · 瞬时]</text>
+
+  <!-- 5. Metrics Comparison Deck -->
+  <rect x="32" y="620" width="1136" height="116" rx="18" fill="rgba(255,255,255,0.80)" stroke="rgba(15,23,42,0.14)" stroke-width="1.2"/>
+  <text x="56" y="650" fill="#0f172a" font-size="14" font-weight="600" font-family="system-ui, sans-serif">实验指标横向对比（Tabular Numerals）</text>
+  <text x="56" y="678" fill="#475569" font-size="12" font-family="ui-monospace, monospace">Algorithm | Movement | Visited Nodes | Path Steps | Total Cost | Optimal? | Compute(ms) | Delta</text>
+  <line x1="56" y1="690" x2="1144" y2="690" stroke="rgba(15,23,42,0.10)"/>
+  <text x="56" y="714" fill="#64748b" font-size="12" font-family="ui-monospace, monospace">A* (Octile) vs Dijkstra — Real-time efficiency savings &amp; cost optimality verification</text>
+</svg>
