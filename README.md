@@ -93,6 +93,6 @@ npm run test:coverage
 
 1. **项目与工作流总览**：[README.md](README.md) · [工作流架构图](docs/assets/ai-workflow-architecture.png)
 2. **全局 AI 协作契约**：[prompt_contract.md](prompt_contract.md) · [AGENTS.md](AGENTS.md)
-3. **原型设计与自主决策录**：[wireframe.svg](docs/prototype/wireframe.svg) · [DESIGN.md](docs/prototype/DESIGN.md) · [DECISIONS.md](docs/DECISIONS.md)
+3. **原型与设计规范**：[wireframe.svg](docs/prototype/wireframe.svg) · [DESIGN.md](docs/prototype/DESIGN.md)
 4. **应用源码与单元测试**：`src/` · `tests/`（共 5 个测试文件、21 个单元测试）
 5. **反思与总结报告**：[docs/Reflection.md](docs/Reflection.md)
