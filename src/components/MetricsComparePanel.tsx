@@ -70,7 +70,7 @@ export function MetricsComparePanel({
             </div>
             <div>
               <span className="text-[var(--ink-muted)] mr-1.5">路径总代价</span>
-              <span className="font-mono-num font-semibold text-amber-700 dark:text-amber-400">
+              <span className="font-mono-num font-semibold text-amber-800 dark:text-amber-400">
                 {formatCost(currentResult.totalCost)}
               </span>
             </div>
@@ -132,7 +132,7 @@ export function MetricsComparePanel({
                   <td className="py-2 px-3 text-right font-mono-num text-[var(--ink-secondary)]">
                     {row.found ? row.pathLength : '—'}
                   </td>
-                  <td className="py-2 px-3 text-right font-mono-num font-semibold text-amber-700 dark:text-amber-400">
+                  <td className="py-2 px-3 text-right font-mono-num font-semibold text-amber-800 dark:text-amber-400">
                     {formatCost(row.totalCost)}
                   </td>
                   <td className="py-2 px-3 text-right font-mono-num text-[var(--ink-muted)]">

@@ -51,8 +51,8 @@
   --glass-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   --cell-empty: rgba(15, 23, 42, 0.54);
   --cell-border: rgba(148, 163, 184, 0.10);
-  --cell-wall: #475569;
-  --cell-wall-edge: #334155;
+  --cell-wall: #52637a;
+  --cell-wall-edge: #38465b;
   --cell-weight-bg: rgba(146, 64, 14, 0.42);
   --cell-weight-stripe: rgba(251, 191, 36, 0.30);
   --cell-visited: rgba(14, 165, 233, 0.28);
@@ -72,7 +72,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-family: "Schibsted Grotesk", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   -webkit-font-smoothing: antialiased;

@@ -28,6 +28,6 @@ PathLab 定位为 **Operate 模式的高精度交互式算法实验室**，融�
 
 ## 3. 排版与交互规范
 
-- **字体组合**：界面正文 `Plus Jakarta Sans` + 中文字体回退（`PingFang SC`, `Microsoft YaHei`）；代码、坐标与数值读数 `IBM Plex Mono` 并全局启用 `font-variant-numeric: tabular-nums`。
+- **字体组合**：界面正文 `Schibsted Grotesk` + 中文字体回退（`PingFang SC`, `Microsoft YaHei`）；代码、坐标与数值读数 `IBM Plex Mono` 并全局启用 `font-variant-numeric: tabular-nums`。
 - **图标系统**：全部操作图标由 `lucide-react` 统一渲染（`strokeWidth={1.85}`），禁止 Emoji 代替功能图标。
 - **可访问性与减动效**：所有按钮均提供可见聚焦环与 `aria-label`；支持键盘快捷键（`Space` 播放/暂停、`ArrowRight` 单步前进）并尊重 `prefers-reduced-motion`。
