@@ -25,5 +25,6 @@ Thumbs.db
 *.sln
 *.sw?
 
-# Course original assignment document (kept local only)
+# Course original assignment document & local CodeGraph index (kept local only)
 *.docx
+.codegraph/
