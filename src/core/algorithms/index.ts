@@ -47,9 +47,9 @@ export const ALGORITHM_META: Record<AlgorithmId, AlgorithmMeta> = {
 };
 
 export const HEURISTIC_LABELS: Record<HeuristicId, string> = {
-  octile: 'Octile（8向最优）',
-  manhattan: 'Manhattan（4向最优）',
-  euclidean: 'Euclidean（直线距离）',
+  octile: 'Octile · 8向',
+  manhattan: 'Manhattan · 4向',
+  euclidean: 'Euclidean · 直线',
 };
 
 export function runPathfinding(grid: GridState, options: SearchOptions): SearchResult {

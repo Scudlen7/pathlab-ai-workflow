@@ -165,6 +165,7 @@ export function GridBoard({
           className="grid gap-[2px] w-full"
           style={{
             gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))`,
             aspectRatio: `${grid.cols} / ${grid.rows}`,
           }}
         >
@@ -178,7 +179,7 @@ export function GridBoard({
             const isVisited = !isStart && !isEnd && !isPath && !isFrontier && visitedSet.has(idx);
 
             let cellClass =
-              'relative rounded-[4px] border border-[var(--cell-border)] transition-colors duration-100 flex items-center justify-center ';
+              'relative min-h-0 min-w-0 overflow-hidden rounded-[4px] border border-[var(--cell-border)] transition-colors duration-100 flex items-center justify-center ';
 
             if (isStart) {
               cellClass +=
@@ -228,8 +229,8 @@ export function GridBoard({
                         : undefined
                 }
               >
-                {isStart && <Play className="h-[62%] w-[62%] fill-current" strokeWidth={2} />}
-                {isEnd && <Flag className="h-[60%] w-[60%]" strokeWidth={2.2} />}
+                {isStart && <Play className="h-[58%] w-[58%] fill-current" strokeWidth={2} />}
+                {isEnd && <Flag className="h-[56%] w-[56%]" strokeWidth={2.2} />}
                 {!isStart && !isEnd && isPath && cell === 'weight' && (
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-950/70" />
                 )}

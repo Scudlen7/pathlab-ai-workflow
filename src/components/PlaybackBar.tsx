@@ -53,7 +53,7 @@ export function PlaybackBar({
           whileTap={{ scale: 0.95 }}
           onClick={onTogglePlay}
           aria-label={isPlaying ? '暂停播放' : '开始或继续播放'}
-          className="rounded-full px-4 py-2 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 dark:bg-sky-500 dark:hover:bg-sky-400 shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="rounded-full px-4 py-2 text-xs font-semibold text-white bg-sky-700 hover:bg-sky-600 dark:bg-sky-400 dark:hover:bg-sky-300 dark:text-slate-950 shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors"
         >
           {isPlaying ? (
             <>
