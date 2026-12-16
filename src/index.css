@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
@@ -50,8 +51,8 @@
   --glass-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
   --cell-empty: rgba(15, 23, 42, 0.54);
   --cell-border: rgba(148, 163, 184, 0.10);
-  --cell-wall: #334155;
-  --cell-wall-edge: #475569;
+  --cell-wall: #475569;
+  --cell-wall-edge: #334155;
   --cell-weight-bg: rgba(146, 64, 14, 0.42);
   --cell-weight-stripe: rgba(251, 191, 36, 0.30);
   --cell-visited: rgba(14, 165, 233, 0.28);

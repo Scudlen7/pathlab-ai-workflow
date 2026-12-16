@@ -1,6 +1,6 @@
 # Global AI Collaboration Contract (`prompt_contract.md`)
 
-> 版本：`v1.0.0` · 适用仓库：`Scudlen7/pathlab-ai-workflow`（PathLab）
+> 版本：`v1.1.0` · 适用仓库：`Scudlen7/pathlab-ai-workflow`（PathLab）
 > 本文件是本项目的**全局可执行 AI 协作契约**，由根目录 `AGENTS.md` 自动引导 AI 编程助手（Antigravity / VS Code AI 助手）在每次代码生成、测试编写与重构前加载并遵守。
 
 ---
@@ -98,6 +98,7 @@ AI 在生成或修改核心逻辑时，必须逐条自检以下不变式：
    - 交互图标统一使用 `lucide-react`，禁止用 Emoji 替代功能图标。
    - 所有统计数值（访问节点数、路径代价、耗时）必须应用 `tabular-nums` 等宽数字对齐。
    - 浅色实验室与深色黑曜石玻璃双主题下，正文对比度均需满足 WCAG ≥ 4.5:1。
+   - **Tailwind CSS v4 手动主题切换契约**：本项目使用 `@tailwindcss/vite` v4，凡通过 `<html class="dark">` 切换深色主题，必须在 `src/index.css` 顶层显式声明 `@custom-variant dark (&:where(.dark, .dark *));`，禁止沿用 Tailwind v3 隐式类切换假设；且首屏初始化算法结果只允许单次求值共享给状态与历史表，避免同一结果出现两套耗时读数。
 
 ---
 
@@ -119,3 +120,4 @@ AI 在生成或修改核心逻辑时，必须逐条自检以下不变式：
 | 版本 | 日期 | 关联 Issue / PR / Commit | 变更说明（上下文工程演进） |
 | :--- | :--- | :--- | :--- |
 | `v1.0.0` | 2026-12-16 | Issue #1 | 初始化全局 AI 协作契约、分层红线、核心 TypeScript Schema 与 4 项算法不变式 |
+| `v1.1.0` | 2026-12-16 | Issue #3 / `feat/pathlab-ui` | 实测捕获 Tailwind CSS v4 缺省 `@custom-variant dark` 导致深色模式 `dark:*` 类失效的跨版本习惯偏差，以及 `useState` 重复执行导致首屏耗时不一致问题；将两项约束固化入契约并补充自动化回归单测 |

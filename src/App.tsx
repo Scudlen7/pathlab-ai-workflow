@@ -61,40 +61,36 @@ function getStepsPerTick(speed: PlaybackSpeed): { intervalMs: number; batch: num
   }
 }
 
+function createInitialSnapshot() {
+  const initialGrid = generateWeightedCanyon(createGrid());
+  const initialResult = runPathfinding(initialGrid, {
+    algorithm: 'astar',
+    heuristic: 'octile',
+    movement: '4-dir',
+  });
+  return {
+    grid: initialGrid,
+    result: initialResult,
+    step: initialResult.visitedOrder.length + initialResult.path.length,
+    history: [createMetricsEntry(initialResult)],
+  };
+}
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
-  const [grid, setGrid] = useState<GridState>(() => generateWeightedCanyon(createGrid()));
+  // Compute the initial demo snapshot once so live summary and history share identical telemetry.
+  const [initialSnapshot] = useState(createInitialSnapshot);
+  const [grid, setGrid] = useState<GridState>(initialSnapshot.grid);
   const [brush, setBrush] = useState<CellType>('wall');
   const [algorithm, setAlgorithm] = useState<AlgorithmId>('astar');
   const [heuristic, setHeuristic] = useState<HeuristicId>('octile');
   const [movement, setMovement] = useState<MovementMode>('4-dir');
   const [speed, setSpeed] = useState<PlaybackSpeed>(2);
 
-  // Run an initial demonstration on Weighted Mud Canyon so visitors immediately see optimal routing.
-  const [result, setResult] = useState<SearchResult | null>(() =>
-    runPathfinding(generateWeightedCanyon(createGrid()), {
-      algorithm: 'astar',
-      heuristic: 'octile',
-      movement: '4-dir',
-    }),
-  );
-  const [step, setStep] = useState<number>(() => {
-    const initial = runPathfinding(generateWeightedCanyon(createGrid()), {
-      algorithm: 'astar',
-      heuristic: 'octile',
-      movement: '4-dir',
-    });
-    return initial.visitedOrder.length + initial.path.length;
-  });
+  const [result, setResult] = useState<SearchResult | null>(initialSnapshot.result);
+  const [step, setStep] = useState<number>(initialSnapshot.step);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [history, setHistory] = useState<MetricsEntry[]>(() => {
-    const initial = runPathfinding(generateWeightedCanyon(createGrid()), {
-      algorithm: 'astar',
-      heuristic: 'octile',
-      movement: '4-dir',
-    });
-    return [createMetricsEntry(initial)];
-  });
+  const [history, setHistory] = useState<MetricsEntry[]>(initialSnapshot.history);
 
   const seedCounterRef = useRef(42);
   const maxStep = result ? result.visitedOrder.length + result.path.length : 0;
